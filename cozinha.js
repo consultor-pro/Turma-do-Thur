@@ -42,7 +42,7 @@ function drawPot(cooked=false){$('#cPot').innerHTML=vaso(C.r,cooked);$('#cPot').
 function setBtn(txt,show=true){const b=$('#cBtn');b.textContent=txt;b.hidden=!show}
 function bar(k){$('#cBar').style.transform=`scaleX(${k})`}
 function pick(){C.r=null;C.step='';$('#ckTitle').textContent='O que vamos cozinhar?';$('#cPick').hidden=false;$('#cPlay').hidden=true;
-  $('#cPick').innerHTML=RECEITAS.map((r,i)=>`<button class="crec" data-i="${i}"><img src="${OBJ+r.id}.svg" alt=""><b>${r.n}</b></button>`).join('')}
+  $('#cPick').innerHTML=RECEITAS.map((r,i)=>`<button class="crec" data-i="${i}"><img src="${OBJ+r.id}.svg" alt=""><b>${r.n}</b></button>`).join('')+`<button class="crec" data-doces="1"><span style="font-size:56px;line-height:1.3">🎂</span><b>Bolos, pizza, sorvete e mais!</b></button>`}
 function start(r){C.r=r;C.step='ing';C.added=0;C.mix=0;C.blobs=[];$('#ckTitle').textContent=r.n;$('#cPick').hidden=true;$('#cPlay').hidden=false;bar(0);
   $('#cIng').innerHTML=r.ing.map(([n,e],k)=>`<button class="cingb" data-k="${k}"><span>${e}</span><b>${n}</b></button>`).join('');
   setBtn('',false);drawPot();speak(`Vamos fazer ${r.n.toLowerCase()}! Coloque os ingredientes na ${r.vaso}!`)}
@@ -79,7 +79,7 @@ function close(){$('#cook').hidden=true;C.step=''}
 window.openCook=open;
 $('#mCook').onclick=open;
 $('#cClose').onclick=()=>{pop(420);close()};
-$('#cPick').onclick=e=>{const b=e.target.closest('.crec');if(!b)return;pop(560);start(RECEITAS[+b.dataset.i])};
+$('#cPick').onclick=e=>{const b=e.target.closest('.crec');if(!b)return;pop(560);if(b.dataset.doces){$('#cook').hidden=true;window.TH.show('doces');return}start(RECEITAS[+b.dataset.i])};
 $('#cIng').onclick=e=>{const b=e.target.closest('.cingb');if(!b||b.disabled||C.step!=='ing')return;actx();addIng(+b.dataset.k,b)};
 $('#cPot').onclick=()=>{actx();if(C.step==='mexer')mexer();else if(C.step==='fogo')cozinhar();else if(C.step==='pronto')servir()};
 $('#cBtn').onclick=()=>{actx();if(C.step==='fogo')cozinhar();else if(C.step==='pronto')servir()};
