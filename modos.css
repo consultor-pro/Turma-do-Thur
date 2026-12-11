@@ -144,3 +144,11 @@
 @keyframes csach{50%{transform:translate(-50%,-50%) scale(1.15) rotate(8deg)}}
 @keyframes cspegou{to{transform:translate(-50%,-150%) scale(2);opacity:0}}
 @media (orientation:portrait){.csq{max-width:70%;font-size:13px;padding:6px 10px}}
+.crbolso{margin:0;font-weight:700}
+.crloja{justify-content:flex-start;z-index:5}
+.crloja h4{margin:6px 0 2px;font-size:18px;color:#7B61FF}
+.crshop{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.crsi{background:#fff;border-radius:18px;box-shadow:0 4px 0 rgba(0,0,0,.14);width:118px;padding:6px;display:flex;flex-direction:column;align-items:center;font-size:13px;line-height:1.15}
+.crsi span{font-size:36px}.crsi i{font-style:normal;font-weight:800;color:#B5179E;margin-top:2px}.crsi small{color:#58CC02;letter-spacing:2px}
+.crsi.on{outline:4px solid #58CC02}.crsi.on i{color:#21A35A}
+.crx{position:absolute;right:12px;top:10px;width:44px;height:44px;border-radius:50%;background:#fff;font-size:22px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
