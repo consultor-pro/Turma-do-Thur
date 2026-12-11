@@ -77,7 +77,7 @@ function render(){$('#csBg').innerHTML=fundo(cur,st);stage.classList.toggle('noi
     return`<div class="csent ${isP?'pers':'item'}${o.dorme?' dorme':''}${o.senta?' senta':''}" data-t="${t}" data-i="${i}" style="left:${o.x}%;top:${o.y}%;height:${h}%;--f:${o.f?-1:1}">${isP?persHtml(o.p):`<span class="cse">${ITEM[o.i].e}</span>`}${o.dorme?'<b class="zz">💤</b>':''}</div>`}).join('');
   if(sel)showSel();$('#csPapel').hidden=!(SC[cur].casa&&!SC[cur].ceu)}
 function tabs(){const L=mode==='casinha'?CASA:MAGIC;$('#csTabs').innerHTML=L.map(k=>`<button class="ico txt${k===cur?' on':''}" data-sc="${k}">${SC[k].n.split(' ')[0]==='Castelo'?'Castelo':SC[k].n.replace('Fundo do ','').replace('Reino das ','').replace(' Encantada','')}</button>`).join('');$('#csTitle').textContent=SC[cur].n}
-function cats(){const C=mode==='casinha'?['Móveis','Brinquedos','Decoração','Comidas','Mágicos']:['Mágicos','Brinquedos','Decoração','Comidas','Móveis'];if(!C.includes(cat))cat=C[0];
+function cats(){const C=mode==='casinha'?['Móveis','Brinquedos','Decoração','Comidas','Mágicos']:['Mágicos','Brinquedos','Decoração','Comidas','Móveis'];if(!C.includes(cat)&&cat!=='Amigos')cat=C[0];
   $('#csCats').innerHTML=C.map(c=>`<button class="ico txt${c===cat?' on':''}" data-cat="${c}">${c}</button>`).join('')+`<button class="ico txt${cat==='Amigos'?' on':''}" data-cat="Amigos">Amigos</button>`;
   $('#csItems').innerHTML=cat==='Amigos'?PERS.map(([p,n])=>`<button class="csit" data-pers="${p}">${p==='thur'?'<img src="img/thur/acenando.webp" alt="">':`<img src="img/pets/${p}.png" alt="">`}<b>${n}</b></button>`).join(''):CAT[cat].map(([id,e,n])=>`<button class="csit" data-add="${id}"><span>${e}</span><b>${n}</b></button>`).join('')}
 function abrir(id){if(st)save();cur=id;st=load(id);sel=null;$('#csSel').hidden=true;tabs();cats();render();if(MISSAO[id]){qPasso();qRender();setTimeout(qFala,2600)}else qRender();
@@ -133,6 +133,36 @@ function persToque(o,i){const el=elOf('p',i);if(o.dorme){o.dorme=false;save();re
 
 /* ---------- missões dos Mundos Mágicos: cada lugar tem uma historinha com passos ---------- */
 const MISSAO={
+  quarto:{t:'Hora de dormir',premio:8,passos:[
+    {txt:'Os brinquedos estão espalhados! Ache os 3 brinquedos escondidos no quarto.',tipo:'achar',e:['🪀','🧩','🎲'],spots:[[60,94],[8,60],[94,52]]},
+    {txt:'Já está ficando escuro. Toque no abajur para acender a luz.',tipo:'tocar',i:'abajur',n:1},
+    {txt:'Leve o ursinho para a cama.',tipo:'levar',de:{i:'urso'},para:'cama'},
+    {txt:'Agora leve o Thur até a cama para dormir.',tipo:'levar',de:{p:'thur'},para:'cama'}],
+    fim:'Boa noite! Que quarto arrumadinho!'},
+  sala:{t:'A festa do Lelo',premio:8,passos:[
+    {txt:'Hoje é aniversário do Lelo! Coloque 3 coisas para enfeitar a festa.',tipo:'add',n:3},
+    {txt:'Leve o bolo até o Lelo.',tipo:'levar',de:{i:'bolo'},para:'p:lelo',spawn:['bolo',70,92]},
+    {txt:'Olha, um presente! Toque no presente para o Lelo abrir.',tipo:'tocar',i:'presente',n:1,spawn:['presente',22,92]},
+    {txt:'Hora de dançar! Toque na TV para ligar a música.',tipo:'tocar',i:'tv',n:1}],
+    fim:'Parabéns, Lelo! Que festa animada!'},
+  cozinha:{t:'Lanche da tarde',premio:8,passos:[
+    {txt:'A Pituca está com fome! Leve a maçã até ela.',tipo:'levar',de:{i:'maca'},para:'p:pituca'},
+    {txt:'O Zuzu quer suco. Leve o suco até o Zuzu.',tipo:'levar',de:{i:'suco'},para:'p:zuzu',spawn:['suco',30,92]},
+    {txt:'Toque na frigideira para fazer panquecas!',tipo:'tocar',i:'fogao',n:2},
+    {txt:'Leve o Thur até a cadeira para lanchar também.',tipo:'levar',de:{p:'thur'},para:'cadeira'}],
+    fim:'Que lanche gostoso! Todo mundo comeu!'},
+  banheiro:{t:'Hora do banho',premio:8,passos:[
+    {txt:'O Bubu brincou na lama! Ache as 4 manchinhas de lama.',tipo:'achar',e:'🟤',spots:[[12,40],[46,78],[88,40],[66,20]]},
+    {txt:'Agora leve o Bubu até a banheira.',tipo:'levar',de:{p:'bubu'},para:'banheira'},
+    {txt:'Toque na torneira para lavar as mãos.',tipo:'tocar',i:'pia',n:1},
+    {txt:'Toque no espelho para ver como ficou lindo!',tipo:'tocar',i:'espelho',n:1}],
+    fim:'Todo mundo limpinho e cheiroso!'},
+  jardim:{t:'Cuidando do jardim',premio:8,passos:[
+    {txt:'As flores estão com sede! Ache as 3 gotinhas de água.',tipo:'achar',e:'💧',spots:[[10,30],[52,60],[92,28]]},
+    {txt:'Plantinha nova! Toque nela 3 vezes para ela crescer.',tipo:'tocar',i:'planta',n:3,spawn:['planta',62,90]},
+    {txt:'Hora de brincar: toque na bola!',tipo:'tocar',i:'bola',n:1},
+    {txt:'Está ventando! Toque na pipa para ela voar.',tipo:'tocar',i:'pipa',n:1}],
+    fim:'Que jardim lindo e florido!'},
   castelo:{t:'O baile da princesa',premio:10,passos:[
     {txt:'A coroa da princesa sumiu! Procure a coroa escondida no castelo.',tipo:'achar',e:'👑',spots:[[86,34]],vira:'coroa'},
     {txt:'Achou! Agora arraste a coroa até a princesa.',tipo:'levar',de:{i:'coroa'},para:'princesa'},
@@ -169,7 +199,10 @@ function qRender(){const M=MISSAO[cur],q=Q();finds.innerHTML='';if(!M){qbox.hidd
   if(P.tipo==='achar')P.spots.forEach(([x,y],k)=>{if(q.got.includes(k))return;const b=document.createElement('button');b.className='csach';b.style.left=x+'%';b.style.top=y+'%';b.textContent=Array.isArray(P.e)?P.e[k]:P.e;b.dataset.k=k;finds.appendChild(b)})}
 function qFala(){const M=MISSAO[cur],q=Q();if(!M||q.ok)return;speak(M.passos[q.i].txt,'thur')}
 function qPasso(){const M=MISSAO[cur],q=Q();const P=M.passos[q.i];
-  if(P&&P.spawn&&!st.itens.some(o=>o.i===P.spawn[0])){st.itens.push({i:P.spawn[0],x:P.spawn[1],y:P.spawn[2],k:1,f:0,z:Date.now()%1e7});save();render();sparkAt(P.spawn[1],P.spawn[2]-8,6)}}
+  if(P){const precisa=[P.tipo==='tocar'&&P.i,P.tipo==='levar'&&!P.para.startsWith('p:')&&P.para,P.de&&P.de.i].filter(Boolean);
+    precisa.forEach(i=>{if(!st.itens.some(o=>o.i===i)&&!(P.spawn&&P.spawn[0]===i)){st.itens.push({i,x:30+rnd(40),y:80+rnd(10),k:1,f:0,z:Date.now()%1e7});save();render()}});
+    const quem=[P.de&&P.de.p,typeof P.para==='string'&&P.para.startsWith('p:')?P.para.slice(2):null].filter(Boolean);quem.forEach(p=>{if(!st.pers.some(x=>x.p===p)){st.pers.push({p,x:50+rnd(30),y:88,k:1});save();render()}})}
+  if(P&&P.spawn&&!st.itens.some(o=>o.i===P.spawn[0])){/* coloca o que o passo precisa */st.itens.push({i:P.spawn[0],x:P.spawn[1],y:P.spawn[2],k:1,f:0,z:Date.now()%1e7});save();render();sparkAt(P.spawn[1],P.spawn[2]-8,6)}}
 function qAvanca(){const M=MISSAO[cur],q=Q();q.i++;q.n=0;q.got=[];magia();
   if(q.i>=M.passos.length){q.ok=true;save();qRender();party();speak(M.fim,'thur');
     try{const w=+JSON.parse(localStorage.getItem('thur-estrelas')||'0')||0;localStorage.setItem('thur-estrelas',JSON.stringify(w+M.premio))}catch(e){}
@@ -184,14 +217,25 @@ finds.addEventListener('pointerdown',e=>{const b=e.target.closest('.csach');if(!
 function evento(tipo,dado){const M=MISSAO[cur];if(!M)return;const q=Q();if(q.ok)return;const P=M.passos[q.i];if(!P||P.tipo!==tipo)return;
   if(tipo==='tocar'&&dado===P.i){q.n++;if(q.n>=P.n)qAvanca();else{save();qRender()}}
   else if(tipo==='add'){q.n++;if(q.n>=P.n)qAvanca();else{save();qRender();speak(['Que lindo!','Mais um!'][rnd(2)],'thur')}}
-  else if(tipo==='levar'){const o=dado;const ok=P.de.p?o.p===P.de.p:o.i===P.de.i;if(!ok)return;const alvo=st.itens.find(it=>it.i===P.para&&Math.abs(it.x-o.x)<11&&Math.abs(it.y-o.y)<18);if(!alvo)return;
+  else if(tipo==='levar'){const o=dado;const ok=P.de.p?o.p===P.de.p:o.i===P.de.i;if(!ok)return;
+    if(P.para.startsWith('p:')){const pp=st.pers.find(x=>x.p===P.para.slice(2)&&Math.abs(x.x-o.x)<9&&o.y<x.y+6&&o.y>x.y-(x.p==='thur'?40:22));if(!pp)return;
+      const idx=st.itens.indexOf(o);if(idx>=0&&ITEM[o.i].a==='comida'){st.itens.splice(idx,1);sel=null;$('#csSel').hidden=true;for(let k=0;k<3;k++)fxAt(pp.x,pp.y-14,'💗','sobe');speak('Nham nham! Obrigado!',pp.p)}
+      else if(idx>=0){o.x=Math.min(96,pp.x+9);o.y=pp.y}qAvanca();return}
+    const alvo=st.itens.find(it=>it.i===P.para&&Math.abs(it.x-o.x)<11&&Math.abs(it.y-o.y)<18);if(!alvo)return;
     /* deixa o que foi entregue ao lado (ou a coroa na cabeça), para não tampar o alvo */
-    if(o.i==='coroa'){o.x=alvo.x;o.y=alvo.y-ITEM[alvo.i].h*alvo.k*.72;o.k=.8}else if(!o.p||P.para!=='unicornio'){o.x=Math.min(96,alvo.x+11);o.y=alvo.y}
+    const aa=ITEM[alvo.i].a,ah=ITEM[alvo.i].h*alvo.k;
+    if(o.i==='coroa'){o.x=alvo.x;o.y=alvo.y-ah*.72;o.k=.8}
+    else if(aa==='cama'){o.x=alvo.x+(o.p?0:-ah*.15);o.y=alvo.y-ah*.3;if(o.p)o.dorme=true}
+    else if(o.p&&aa==='sentar'){o.x=alvo.x;o.y=alvo.y-ah*.25;o.senta=true}
+    else if(o.p&&aa==='banho'){o.x=alvo.x;o.y=alvo.y-4;for(let k=0;k<8;k++)setTimeout(()=>{fxAt(alvo.x+Math.random()*10-5,alvo.y-10,'🫧','sobe');bolha()},k*120)}else if(!o.p||P.para!=='unicornio'){o.x=Math.min(96,alvo.x+11);o.y=alvo.y}
     o.z=Date.now()%1e7;qAvanca()}}
 
 /* ---------- arrastar ---------- */
 let drag=null;
-stage.addEventListener('pointerdown',e=>{const el=e.target.closest('.csent');if(e.target.closest('.cssel'))return;
+/* entre as coisas que estão embaixo do dedo, pega a menor (assim o ursinho em cima da cama é fácil de pegar) */
+function alvoDo(e){const L=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest&&x.closest('.csent')).filter(Boolean);if(!L.length)return null;
+  return[...new Set(L)].sort((a,b)=>{const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();return ra.width*ra.height-rb.width*rb.height})[0]}
+stage.addEventListener('pointerdown',e=>{const el=e.target.closest('.csent')?alvoDo(e):null;if(e.target.closest('.cssel'))return;
   if(!el){sel=null;$('#csSel').hidden=true;$$('.csent.sel').forEach(x=>x.classList.remove('sel'));if(SC[cur].magico){const r=rect();const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;sparkAt(x,y,4);cur==='mar'?bolha():tone('triangle',1500+rnd(500),2000,.15,.04)}return}
   const t=el.dataset.t,i=+el.dataset.i,o=t==='i'?st.itens[i]:st.pers[i];const r=rect();
   drag={t,i,o,el,sx:e.clientX,sy:e.clientY,ox:o.x,oy:o.y,moved:false,r};el.classList.add('drag');try{stage.setPointerCapture(e.pointerId)}catch(x){}});
