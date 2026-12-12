@@ -33,7 +33,7 @@ const SC={
   floresta:{n:'Floresta Encantada',magico:1,itens:[['fada',30,40],['cogumelo',20,88],['unicornio',70,86],['borboleta',55,30]]},
   mar:{n:'Fundo do Mar',magico:1,itens:[['sereia',40,70],['peixe',70,40],['polvo',80,84],['concha',20,90],['tartaruga',60,60],['tesouro',90,90]]},
   nuvens:{n:'Reino das Nuvens',magico:1,itens:[['unicornio',40,80],['arcoiris',70,40],['estrelas',20,30],['lua',85,20]]}};
-const CASA=Object.keys(SC).filter(k=>SC[k].casa),MAGIC=Object.keys(SC).filter(k=>SC[k].magico);
+const CASA=Object.keys(SC).filter(k=>SC[k].casa),MAGIC=['blocos',...Object.keys(SC).filter(k=>SC[k].magico&&k!=='castelo')];/* o Mundo de Blocos fica no lugar do castelo */
 
 function fundo(id,st){const s=SC[id],noite=st.noite;
   const defs=`<defs><pattern id="pBol" width="80" height="80" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="9" fill="#fff" opacity=".7"/><circle cx="60" cy="60" r="9" fill="#fff" opacity=".7"/></pattern><pattern id="pLis" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="40" height="80" fill="#fff" opacity=".45"/></pattern><pattern id="pEst" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M30 14l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#FFD60A" opacity=".55"/><path d="M90 74l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff" opacity=".7"/></pattern><pattern id="pCor" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M30 40c-10-12-26-2-16 10l16 14 16-14c10-12-6-22-16-10z" fill="#FF85C0" opacity=".45"/></pattern>
@@ -76,13 +76,13 @@ function render(){$('#csBg').innerHTML=fundo(cur,st);stage.classList.toggle('noi
   ents.innerHTML=all.map(({o,t,i})=>{const isP=t==='p';const h=isP?(o.p==='thur'?34:16)*o.k:ITEM[o.i].h*o.k;
     return`<div class="csent ${isP?'pers':'item'}${o.dorme?' dorme':''}${o.senta?' senta':''}" data-t="${t}" data-i="${i}" style="left:${o.x}%;top:${o.y}%;height:${h}%;--f:${o.f?-1:1}">${isP?persHtml(o.p):`<span class="cse">${ITEM[o.i].e}</span>`}${o.dorme?'<b class="zz">💤</b>':''}</div>`}).join('');
   if(sel)showSel();$('#csPapel').hidden=!(SC[cur].casa&&!SC[cur].ceu)}
-function tabs(){const L=mode==='casinha'?CASA:MAGIC;$('#csTabs').innerHTML=L.map(k=>`<button class="ico txt${k===cur?' on':''}" data-sc="${k}">${SC[k].n.split(' ')[0]==='Castelo'?'Castelo':SC[k].n.replace('Fundo do ','').replace('Reino das ','').replace(' Encantada','')}</button>`).join('');$('#csTitle').textContent=SC[cur].n}
+function tabs(){const L=mode==='casinha'?CASA:MAGIC;$('#csTabs').innerHTML=L.map(k=>k==='blocos'?`<button class="ico txt bktab" data-sc="blocos">🧱 Blocos</button>`:`<button class="ico txt${k===cur?' on':''}" data-sc="${k}">${SC[k].n.split(' ')[0]==='Castelo'?'Castelo':SC[k].n.replace('Fundo do ','').replace('Reino das ','').replace(' Encantada','')}</button>`).join('');$('#csTitle').textContent=SC[cur].n}
 function cats(){const C=mode==='casinha'?['Móveis','Brinquedos','Decoração','Comidas','Mágicos']:['Mágicos','Brinquedos','Decoração','Comidas','Móveis'];if(!C.includes(cat)&&cat!=='Amigos')cat=C[0];
   $('#csCats').innerHTML=C.map(c=>`<button class="ico txt${c===cat?' on':''}" data-cat="${c}">${c}</button>`).join('')+`<button class="ico txt${cat==='Amigos'?' on':''}" data-cat="Amigos">Amigos</button>`;
   $('#csItems').innerHTML=cat==='Amigos'?PERS.map(([p,n])=>`<button class="csit" data-pers="${p}">${p==='thur'?'<img src="img/thur/acenando.webp" alt="">':`<img src="img/pets/${p}.png" alt="">`}<b>${n}</b></button>`).join(''):CAT[cat].map(([id,e,n])=>`<button class="csit" data-add="${id}"><span>${e}</span><b>${n}</b></button>`).join('')}
 function abrir(id){if(st)save();cur=id;st=load(id);sel=null;$('#csSel').hidden=true;tabs();cats();render();if(MISSAO[id]){qPasso();qRender();setTimeout(qFala,2600)}else qRender();
   if(SC[id].magico){magia();speak({castelo:'Bem-vindo ao castelo da princesa!',floresta:'Uau, uma floresta encantada!',mar:'Vamos nadar com as sereias!',nuvens:'Olha, o reino das nuvens!'}[id],'thur')}else pop(480)}
-$('#csTabs').onclick=e=>{const b=e.target.closest('[data-sc]');if(b)abrir(b.dataset.sc)};
+$('#csTabs').onclick=e=>{const b=e.target.closest('[data-sc]');if(!b)return;if(b.dataset.sc==='blocos'){pop(480);window.BLOCOS_VOLTA='casinha';TH.show('blocos');return}abrir(b.dataset.sc)};
 $('#csCats').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;pop(480);cats()};
 $('#csItems').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.add){if(st.itens.length>=40){toast('Já tem muitas coisas aqui! Tire alguma.');return}st.itens.push({i:b.dataset.add,x:35+rnd(30),y:55+rnd(30),k:1,f:0,z:Date.now()%1e7});sel={t:'i',i:st.itens.length-1};pop(600);save();render();sparkAt(50,60);evento('add')}
@@ -273,7 +273,7 @@ $('#csFoto').onclick=async()=>{const W=1600,H=1000;const c=document.createElemen
   TH.complete(c.toDataURL('image/jpeg',.88),null,'casa:'+cur)};
 
 /* Casinha e Mundos Mágicos usam a mesma tela, com cenários diferentes */
-TH.onShow.casinha=()=>{sec.classList.toggle('magico',mode==='magico');cat=mode==='magico'?'Mágicos':'Móveis';const ok=mode==='magico'?SC[cur]&&SC[cur].magico:SC[cur]&&SC[cur].casa;abrir(ok?cur:(mode==='magico'?'castelo':'quarto'))};
+TH.onShow.casinha=()=>{sec.classList.toggle('magico',mode==='magico');cat=mode==='magico'?'Mágicos':'Móveis';const ok=mode==='magico'?SC[cur]&&SC[cur].magico:SC[cur]&&SC[cur].casa;abrir(ok&&cur!=='castelo'?cur:(mode==='magico'?'floresta':'quarto'))};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tile="casinha"],[data-tile="magico"]');if(!b)return;
   mode=b.dataset.tile==='magico'?'magico':'casinha';if(mode==='magico'){e.stopPropagation();pop(460);TH.show('casinha')}},true);
 window.CASINHA={ACTS:Object.keys(SC).map(k=>'casa:'+k)};

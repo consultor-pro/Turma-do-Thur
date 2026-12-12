@@ -152,3 +152,21 @@
 .crsi span{font-size:36px}.crsi i{font-style:normal;font-weight:800;color:#B5179E;margin-top:2px}.crsi small{color:#58CC02;letter-spacing:2px}
 .crsi.on{outline:4px solid #58CC02}.crsi.on i{color:#21A35A}
 .crx{position:absolute;right:12px;top:10px;width:44px;height:44px;border-radius:50%;background:#fff;font-size:22px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+
+/* ---------- Mundo de Blocos ---------- */
+#blocos{background:#8FD3F5}
+.bkwrap{flex:1;position:relative;margin:0 14px;border-radius:26px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.15);min-height:0}
+.bkcv,.bkcv canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.bkzoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
+.bkzoom button{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.9);font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.bkmodo{position:absolute;left:10px;top:10px;display:flex;gap:8px}
+.bkmodo button{background:rgba(255,255,255,.9);border-radius:18px;padding:6px 12px;font-size:26px;display:flex;flex-direction:column;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.bkmodo button b{font-size:12px}.bkmodo button.on{background:#FFD60A;outline:3px solid #fff}
+.bkdica{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(0,0,0,.45);color:#fff;border-radius:14px;padding:4px 12px;font-weight:700;font-size:14px;pointer-events:none;white-space:nowrap}
+#blocos.tirando .bkwrap{box-shadow:0 0 0 5px #FF4D4D,0 6px 0 rgba(0,0,0,.15)}
+.bkbar{padding:8px 14px 12px;display:flex;flex-direction:column;gap:6px}
+.bkcats{display:flex;gap:6px}.bkcats button{background:#fff;border-radius:14px;padding:6px 12px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.12)}.bkcats button.on{background:#7B61FF;color:#fff}
+.bkitens{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
+.bkit{flex:none;width:70px;background:#fff;border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;padding:4px;font-size:11px;line-height:1.1}
+.bkit img{width:46px;height:46px;image-rendering:pixelated}.bkit span{font-size:38px;line-height:1.2}.bkit.on{outline:4px solid #FFD60A}
+.bktab{background:#FFD60A!important}
