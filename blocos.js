@@ -34,9 +34,9 @@ const BLOCOS={
   la_rosa:{n:'Lã rosa',all:ruido('#FF85C0',.07)},la_roxa:{n:'Lã roxa',all:ruido('#9B5DE5',.07)},la_azul:{n:'Lã azul',all:ruido('#4FB3F0',.07)},la_amarela:{n:'Lã amarela',all:ruido('#FFD60A',.07)},
   la_vermelha:{n:'Lã vermelha',all:ruido('#E8344E',.07)},la_verde:{n:'Lã verde',all:ruido('#4CC764',.07)},la_laranja:{n:'Lã laranja',all:ruido('#FF9F1C',.07)},la_branca:{n:'Lã branca',all:ruido('#FFFFFF',.05)},la_preta:{n:'Lã preta',all:ruido('#3A3A44',.08)}};
 const TIPOS=Object.keys(BLOCOS);
-const MAT={};
+const MAT={};let agua={offset:{y:0}};
 function materiais(){for(const k of TIPOS){const b=BLOCOS[k];const mk=fn=>{const t=tex(fn);const o={map:t};if(b.alpha){o.transparent=false;o.alphaTest=.5}if(b.transp){o.transparent=true;o.opacity=b.transp}return new T.MeshLambertMaterial(o)};
-  if(b.all){const m=mk(b.all);MAT[k]=[m,m,m,m,m,m]}else{const top=mk(b.top),side=mk(b.side),bot=b.bot?mk(b.bot):top;MAT[k]=[side,side,top,bot,side,side]}}}
+  if(b.all){const m=mk(b.all);if(k==='agua'){m.map.wrapS=m.map.wrapT=1000;agua=m.map}MAT[k]=[m,m,m,m,m,m]}else{const top=mk(b.top),side=mk(b.side),bot=b.bot?mk(b.bot):top;MAT[k]=[side,side,top,bot,side,side]}}}
 const ICON={};function icone(k){if(ICON[k])return ICON[k];const b=BLOCOS[k];const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
   const face=fn=>{const t=document.createElement('canvas');t.width=t.height=16;seed=7;fn(t.getContext('2d'));return t};const top=face(b.top||b.all),side=face(b.side||b.all);
   /* cubinho isométrico */
@@ -85,9 +85,9 @@ let renderer,scene,camera,meshes={},sprites=[],base,ray=new T.Raycaster(),hover,
 const cam={th:.8,ph:.95,r:21,alvo:new T.Vector3(N/2,0,N/2)};
 let sol,amb,hemi;
 function iniciar(){if(iniciado)return;iniciado=true;materiais();
-  renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));$('#bkCv').appendChild(renderer.domElement);
+  const dpr=Math.min(devicePixelRatio||1,1.5);renderer=new T.WebGLRenderer({antialias:dpr<1.4,preserveDrawingBuffer:true,powerPreference:'high-performance'});renderer.setPixelRatio(dpr);$('#bkCv').appendChild(renderer.domElement);
   scene=new T.Scene();camera=new T.PerspectiveCamera(50,1,.1,400);
-  hemi=new T.HemisphereLight(0xffffff,0x8899aa,.9);scene.add(hemi);sol=new T.DirectionalLight(0xffffff,1.6);sol.position.set(20,40,10);scene.add(sol);amb=new T.AmbientLight(0xffffff,.35);scene.add(amb);
+  hemi=new T.HemisphereLight(0xEAF6FF,0x7A9A6A,1.0);scene.add(hemi);sol=new T.DirectionalLight(0xffffff,1.6);sol.position.set(20,40,10);scene.add(sol);amb=new T.AmbientLight(0xffffff,.35);scene.add(amb);
   base=new T.Mesh(new T.PlaneGeometry(400,400),new T.MeshLambertMaterial({color:0x6CC75C}));base.rotation.x=-Math.PI/2;base.position.set(N/2,-.5,N/2);scene.add(base);
   const geo=new T.BoxGeometry(1,1,1);for(const k of TIPOS){const m=new T.InstancedMesh(geo,MAT[k],N*N*ALT>4000?4000:N*N*ALT);m.count=0;m.userData.t=k;m.userData.pos=[];if(BLOCOS[k].transp)m.renderOrder=2;scene.add(m);meshes[k]=m}
   hover=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1.02,1.02,1.02)),new T.LineBasicMaterial({color:0xffffff}));hover.visible=false;scene.add(hover);
@@ -96,10 +96,13 @@ function iniciar(){if(iniciado)return;iniciado=true;materiais();
 function ceu(){scene.background=new T.Color(noite?0x1E2A5A:0x8FD3F5);scene.fog=new T.Fog(noite?0x1E2A5A:0x8FD3F5,60,140);sol.intensity=noite?.25:1.6;hemi.intensity=noite?.35:.9;amb.intensity=noite?.25:.35;base.material.color.set(noite?0x2E5A3A:0x6CC75C);$('#bkNoite').textContent=noite?'☀️':'🌙'}
 function resize(){const r=$('#bkWrap').getBoundingClientRect();renderer.setSize(r.width,r.height);camera.aspect=r.width/Math.max(1,r.height);camera.updateProjectionMatrix();desenhar()}
 const tmp=new T.Object3D();
+const opaco=t=>t&&!BLOCOS[t].transp&&!BLOCOS[t].alpha;
+function escondido(x,y,z){if(y===0)return opaco(mundo.get(key(x,1,z)))&&x>0&&z>0&&x<N-1&&z<N-1&&opaco(mundo.get(key(x-1,0,z)))&&opaco(mundo.get(key(x+1,0,z)))&&opaco(mundo.get(key(x,0,z-1)))&&opaco(mundo.get(key(x,0,z+1)));
+  return [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].every(([a,b,c])=>opaco(mundo.get(key(x+a,y+b,z+c))))}
 function reconstruir(){for(const k of TIPOS){meshes[k].count=0;meshes[k].userData.pos=[]}
   mundo.forEach((t,kk)=>{const m=meshes[t];if(!m||m.count>=4000)return;const [x,y,z]=kk.split(',').map(Number);
     /* blocos escondidos por todos os lados não precisam ser desenhados */
-    tmp.position.set(x,y,z);tmp.updateMatrix();m.setMatrixAt(m.count,tmp.matrix);m.userData.pos.push([x,y,z]);m.count++});
+    if(escondido(x,y,z))return;tmp.position.set(x,y,z);tmp.updateMatrix();m.setMatrixAt(m.count,tmp.matrix);m.userData.pos.push([x,y,z]);m.count++});
   /* a caixa de colisão de cada tipo precisa ser recalculada, senão o toque atravessa os blocos novos */
   for(const k of TIPOS){const m=meshes[k];m.instanceMatrix.needsUpdate=true;m.boundingSphere=null;m.boundingBox=null;if(m.count)m.computeBoundingSphere()}
   sprites.forEach(s=>scene.remove(s));sprites=amigos.map(([x,y,z,id],i)=>{const m=new T.SpriteMaterial({map:texAmigo(id),transparent:true});const s=new T.Sprite(m);const h=id===HEROI?2.4:1.3;s.userData={i,h,y0:y-.5+h/2};s.scale.set(h*.62,h,1);s.position.set(x,y-.5+h/2,z);scene.add(s);return s});
@@ -107,7 +110,9 @@ function reconstruir(){for(const k of TIPOS){meshes[k].count=0;meshes[k].userDat
 const TA={};function texAmigo(id){if(!TA[id]){const t=new T.TextureLoader().load(id===HEROI?HEROI_IMG:`img/pets/${id}.png`,tt=>{const img=tt.image;const s=sprites.filter(s=>amigos[s.userData.i]&&amigos[s.userData.i][3]===id);s.forEach(sp=>{const h=sp.userData.h;sp.scale.set(h*img.width/img.height,h,1)});desenhar()});t.colorSpace=T.SRGBColorSpace;TA[id]=t}return TA[id]}
 function posCam(){const {th,ph,r,alvo}=cam;camera.position.set(alvo.x+r*Math.sin(ph)*Math.cos(th),alvo.y+r*Math.cos(ph),alvo.z+r*Math.sin(ph)*Math.sin(th));camera.lookAt(alvo)}
 let pend=false;function desenhar(){if(pend||!renderer)return;pend=true;requestAnimationFrame(()=>{pend=false;posCam();renderer.render(scene,camera)})}
-let animando=false;function anima(){if(!sec.classList.contains('on')){animando=false;return}animando=true;const t=performance.now()/1000;sprites.forEach((s,i)=>{s.position.y=s.userData.y0+Math.abs(Math.sin(t*2+i))*.08+(s.userData.pulo?Math.max(0,Math.sin((t-s.userData.pulo)*6))*.8*(t-s.userData.pulo<.55?1:0):0)});posCam();renderer.render(scene,camera);requestAnimationFrame(anima)}
+let animando=false,ultCam='';function anima(){if(!sec.classList.contains('on')){animando=false;return}animando=true;const t=performance.now()/1000;let mexe=false;
+  sprites.forEach(s=>{const p=s.userData.pulo;let y=s.userData.y0;if(p&&t-p<.55){y+=Math.max(0,Math.sin((t-p)*6))*.8;mexe=true}if(s.position.y!==y){s.position.y=y;mexe=true}});
+  agua.offset.y=(t*.15)%1;const c=cam.th.toFixed(3)+cam.ph.toFixed(3)+cam.r.toFixed(2);const tk=Math.floor(t*6);if(c!==ultCam||mexe||tk!==anima.tk){anima.tk=tk;ultCam=c;posCam();renderer.render(scene,camera)}requestAnimationFrame(anima)}
 
 /* ---------- tocar e arrastar ---------- */
 function ligarToques(){const el=renderer.domElement;const toques=new Map();let ini=null,moveu=false,pinch=0;

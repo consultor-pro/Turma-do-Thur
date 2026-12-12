@@ -123,7 +123,7 @@
 .crctl button{pointer-events:auto;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.85);font-size:34px;color:#2E2440;box-shadow:0 5px 0 rgba(0,0,0,.18)}
 .crctl button:active{transform:translateY(3px)}
 #crU{margin:0 auto}
-.crover{position:absolute;inset:0;background:rgba(255,255,255,.82);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;overflow-y:auto}
+.crover{position:absolute;inset:0;background:rgba(255,255,255,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;overflow-y:auto}
 .crover[hidden]{display:none}
 .crover h3{margin:0;font-size:24px}
 .crtemas,.crpers{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -175,7 +175,7 @@
 .jogo{background:linear-gradient(#EAF6FF,#FFF4FB)}
 .jgarea{flex:1;position:relative;margin:0 14px 14px;min-height:0;display:flex}
 .jgnv{background:#fff;border-radius:16px;padding:4px 12px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.12);font-size:16px}
-.jgaviso{position:absolute;inset:0;background:rgba(255,255,255,.75);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:20;border-radius:24px}
+.jgaviso{position:absolute;inset:0;background:rgba(255,255,255,.82);display:grid;place-items:center;z-index:20;border-radius:24px}
 .jgaviso>div{background:#fff;border-radius:26px;padding:20px 26px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.12);max-width:90%}
 .jgaviso h3{margin:0 0 6px;font-size:26px}.jgaviso p{margin:0 0 14px;font-weight:700}
 .ptinfo{margin:0 0 6px;text-align:center;font-weight:800;color:#5A4A8A}
@@ -210,7 +210,7 @@
 .ecgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;background:#2B3A67;padding:6px;border-radius:16px;width:min(88vw,56vh);aspect-ratio:1}
 .ecgrid i{background:rgba(255,255,255,.1);border-radius:5px}.ecgrid i.ch{box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.35)}
 .ecpecas{display:flex;gap:16px;justify-content:center;align-items:center;min-height:90px}
-.ecp{width:90px;height:90px;display:grid;place-items:center;cursor:grab}.ecp .ecpg{display:grid;gap:2px;width:calc(var(--w)*20px);height:calc(var(--h)*20px)}
+.ecp{width:104px;height:104px;display:grid;place-items:center;cursor:grab}.ecp .ecpg{display:grid;gap:2px;width:calc(var(--w)*24px);height:calc(var(--h)*24px)}
 .ecpg i{border-radius:4px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
 .ecfan{position:fixed;z-index:95;pointer-events:none}.ecfan .ecpg{width:calc(var(--w)*var(--cel));height:calc(var(--h)*var(--cel))}
 /* potes */
@@ -250,3 +250,65 @@
 .dtfer button{background:#fff;border-radius:18px;padding:6px 12px;display:flex;flex-direction:column;align-items:center;font-size:13px;box-shadow:0 4px 0 rgba(0,0,0,.12);min-width:80px}.dtfer span{font-size:32px}
 .dtfer button.on{outline:4px solid #58CC02;animation:dcesp 1.2s infinite}.dtfer button.ok{opacity:.5}.dtfer button:disabled{filter:grayscale(.6)}
 .dtresto{cursor:pointer}
+
+/* ================= visual caprichado dos jogos ================= */
+.jogo .bar h2{text-shadow:0 2px 0 #fff}
+.jgaviso>div{animation:jgpop .35s cubic-bezier(.2,1.6,.4,1)}@keyframes jgpop{from{transform:scale(.6);opacity:0}}
+.jgaviso h3{color:#7B61FF}
+/* bichinho: quartinho com janela, tapete e sombra */
+#bichinho{background:linear-gradient(#FFE9F3,#FFF6E8)}
+.bccena{background:linear-gradient(#FFE3F1 0 64%,#F5C99B 64% 100%);box-shadow:0 6px 0 rgba(0,0,0,.1),inset 0 -8px 0 rgba(0,0,0,.05)}
+.bccena::before{content:'';position:absolute;left:8%;top:8%;width:22%;aspect-ratio:1;border-radius:14px;background:linear-gradient(#8FD3F5,#DDF4FF);border:6px solid #fff;box-shadow:0 0 0 3px #E0B5C8}
+.bccena::after{content:'';position:absolute;left:50%;bottom:5%;width:46%;height:14%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(#FF9EC4 0 55%,#FF85C0 56% 70%,transparent 71%)}
+.bccena img{z-index:1;filter:drop-shadow(0 10px 6px rgba(0,0,0,.18));will-change:transform}
+.bcbar{border-radius:20px}.bcbar i{box-shadow:inset 0 2px 3px rgba(0,0,0,.12)}
+.bcacoes button{transition:transform .1s}.bcacoes button:active{transform:translateY(3px) scale(.96)}
+/* docinhos: cada doce com sua cor de fundo, tabuleiro de bala */
+#docinhos{background:radial-gradient(circle at 30% 20%,#FFE3F1,#FFD1E8 40%,#FFC1DE)}
+.dcgrid{background:linear-gradient(135deg,#FF9EC4,#C9A2FF);box-shadow:0 8px 0 #D16BA5,inset 0 0 0 4px rgba(255,255,255,.5)}
+.dccel{background:rgba(255,255,255,.55);box-shadow:inset 0 -3px 0 rgba(0,0,0,.06);transition:transform .12s;will-change:transform}
+.dccel.k0{background:linear-gradient(#FFE0EC,#FFC4DA)}.dccel.k1{background:linear-gradient(#FFF1C9,#FFE08A)}.dccel.k2{background:linear-gradient(#EED9C4,#D9B48F)}
+.dccel.k3{background:linear-gradient(#FFE6D1,#FFC9A0)}.dccel.k4{background:linear-gradient(#EEDCFF,#D7BDFF)}.dccel.k5{background:linear-gradient(#F2E4D0,#E3C9A3)}.dccel.ke{background:linear-gradient(#FFFFFF,#FFF3A0)}
+.dccel span{filter:drop-shadow(0 3px 0 rgba(0,0,0,.12));display:block;will-change:transform}
+.dccel.sel{background:#FFF3A0!important;box-shadow:0 0 0 4px #fff,0 0 14px 4px #FFD60A}
+.dcmeta span{border-radius:20px;box-shadow:0 4px 0 rgba(209,107,165,.35)}
+/* encaixe: blocos como balas de goma brilhantes */
+#encaixe{background:radial-gradient(circle at 50% 10%,#3D4F8A,#1E2850)}
+#encaixe .bar h2{color:#fff;text-shadow:none}
+.ecgrid{background:#16204A;box-shadow:0 8px 0 #0E1533,inset 0 0 0 3px rgba(255,255,255,.08)}
+.ecgrid i{position:relative;transition:background .08s}
+.ecgrid i.ch,.ecpg i{box-shadow:inset 0 -5px 0 rgba(0,0,0,.22),inset 0 4px 0 rgba(255,255,255,.45),inset 4px 0 0 rgba(255,255,255,.15)}
+.ecgrid i.pv{opacity:.55}.ecgrid i.pvx{background:rgba(255,77,77,.35)!important}
+.ecbrilho{position:absolute;inset:-2px;border-radius:6px;background:#fff;animation:ecbr .45s ease-out forwards}@keyframes ecbr{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.6)}}
+.ecpecas{background:rgba(255,255,255,.08);border-radius:20px;padding:8px 14px}
+.ecfan{left:0;top:0;will-change:transform;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
+/* potes: vidro de verdade */
+#potes{background:radial-gradient(circle at 50% 0%,#F3EDFF,#D9CCFF)}
+.ptpote{background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.15) 40%,rgba(255,255,255,.35));border-color:rgba(255,255,255,.95);box-shadow:0 8px 0 rgba(90,74,138,.15),inset 0 0 0 2px rgba(155,93,229,.18);transition:transform .18s cubic-bezier(.2,1.5,.4,1)}
+.ptpote::before{content:'';display:block;height:10px;margin:-6px -11px 0;border-radius:8px;background:rgba(255,255,255,.9);order:-1}
+.ptpote{position:relative}.ptpote i{box-shadow:inset -5px -6px 0 rgba(0,0,0,.16),inset 5px 5px 0 rgba(255,255,255,.45),0 2px 3px rgba(0,0,0,.1)}
+/* lanchonete: toldo listrado e balcão */
+#lanchonete{background:linear-gradient(#FFF3E0,#FFE3C4)}
+.lcfila{background:repeating-linear-gradient(90deg,#FF6F61 0 40px,#fff 40px 80px) top/100% 34px no-repeat,linear-gradient(#FFF8EC,#FFE7C2);padding-top:44px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.lcped{border:3px solid #FFE0B2;animation:jgpop .3s cubic-bezier(.2,1.6,.4,1)}
+.lcvaga img{filter:drop-shadow(0 8px 5px rgba(0,0,0,.18));will-change:transform}
+.lcbalcao{background:linear-gradient(#D9A066,#B97A3A);box-shadow:0 6px 0 #8B5A2B}
+.lcmenu button{box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .1s}.lcmenu button:active{transform:translateY(3px)}
+.lcmenu button.fazendo{background:#FFE9A8;animation:lcfaz .6s ease-in-out infinite alternate}.lcmenu button.pronto{background:#C8F7B0;outline:3px solid #58CC02}
+@keyframes lcfaz{to{transform:rotate(-3deg)}}
+/* leve a água: jardim e água correndo */
+#canos{background:linear-gradient(#BDE6FF,#E3F6FF 50%,#C9EFC0)}
+.cngrid{background:linear-gradient(#8B5A2B,#6E4B2A);box-shadow:0 8px 0 #4F341C}
+.cncel{background:radial-gradient(circle at 30% 30%,#E0B57E,#C8904E);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.cnf path{stroke:#3B3550}.cna path{stroke:#C9D1DC}.cnw path{stroke:#3E9BE0;stroke-width:12;fill:none;stroke-dasharray:14 10;opacity:0}
+.cnj{fill:#C9D1DC;stroke:#3B3550;stroke-width:5}
+.cncel.cheio .cna path{stroke:#9AD8F7}.cncel.cheio .cnw path{opacity:1;animation:cnflui .6s linear infinite}.cncel.cheio .cnj{fill:#3E9BE0}
+@keyframes cnflui{to{stroke-dashoffset:-24}}
+.cnfonte,.cnalvo{font-size:40px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}
+/* dentista: consultório */
+#dentista{background:linear-gradient(#E3F6FF,#F7FCFF)}
+.dtboca{filter:drop-shadow(0 8px 0 rgba(0,0,0,.08));position:relative}
+.dtpac img{filter:drop-shadow(0 6px 4px rgba(0,0,0,.15));animation:bcbob 2s ease-in-out infinite}
+.dtesp{position:absolute;font-style:normal;font-size:24px;pointer-events:none;transform:translate(-50%,-50%);animation:cssobe .7s ease-out forwards}
+/* estilingue */
+#estilingue{background:linear-gradient(#DDF4FF,#F2FBFF)}
