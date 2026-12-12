@@ -170,3 +170,83 @@
 .bkit{flex:none;width:70px;background:#fff;border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;padding:4px;font-size:11px;line-height:1.1}
 .bkit img{width:46px;height:46px;image-rendering:pixelated}.bkit span{font-size:38px;line-height:1.2}.bkit.on{outline:4px solid #FFD60A}
 .bktab{background:#FFD60A!important}
+
+/* ---------- Jogos ---------- */
+.jogo{background:linear-gradient(#EAF6FF,#FFF4FB)}
+.jgarea{flex:1;position:relative;margin:0 14px 14px;min-height:0;display:flex}
+.jgnv{background:#fff;border-radius:16px;padding:4px 12px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.12);font-size:16px}
+.jgaviso{position:absolute;inset:0;background:rgba(255,255,255,.75);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:20;border-radius:24px}
+.jgaviso>div{background:#fff;border-radius:26px;padding:20px 26px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.12);max-width:90%}
+.jgaviso h3{margin:0 0 6px;font-size:26px}.jgaviso p{margin:0 0 14px;font-weight:700}
+.ptinfo{margin:0 0 6px;text-align:center;font-weight:800;color:#5A4A8A}
+/* bichinho */
+.bcesc{margin:auto;text-align:center}.bcpets{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.bcpets button{background:#fff;border-radius:22px;padding:10px;box-shadow:0 5px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;font-size:18px}.bcpets img{height:110px}
+.bcbox{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+.bcbars{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bcbar{display:flex;align-items:center;gap:6px;background:#fff;border-radius:16px;padding:4px 10px;box-shadow:0 3px 0 rgba(0,0,0,.1)}.bcbar span{font-size:22px}
+.bcbar i{width:90px;height:14px;background:#eee;border-radius:8px;overflow:hidden}.bcbar u{display:block;height:100%;border-radius:8px;transition:width .4s}
+.bccena{flex:1;position:relative;border-radius:26px;background:radial-gradient(circle at 50% 70%,#FFF8E1,#FFE0EC);overflow:hidden;touch-action:none;min-height:0}
+.bccena img{position:absolute;left:50%;bottom:8%;height:62%;transform:translateX(-50%);animation:bcbob 2s ease-in-out infinite;-webkit-user-drag:none}
+@keyframes bcbob{50%{transform:translateX(-50%) translateY(-8px)}}
+.bcluz{position:absolute;inset:0;background:rgba(20,20,80,.55);opacity:0;transition:opacity .6s;pointer-events:none;z-index:2}
+#bichinho.noite .bcluz{opacity:1}#bichinho.esponja .bccena{cursor:grab}
+.bcfx{position:absolute;inset:0;pointer-events:none;z-index:3}.bcfx i{position:absolute;font-style:normal;font-size:32px;animation:cssobe 1.2s ease-out forwards}
+.bcprato{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:8px;z-index:4;flex-wrap:wrap}
+.bcfood,.bcbola{font-size:38px;background:#fff;border-radius:50%;width:58px;height:58px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.bcbola.voa{animation:bcvoa .7s ease-in forwards}@keyframes bcvoa{to{transform:translateY(-300px) rotate(540deg);opacity:0}}
+.bcacoes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.bcacoes button{background:#fff;border-radius:18px;padding:6px 12px;font-size:28px;display:flex;flex-direction:column;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,.12);min-width:76px}.bcacoes b{font-size:13px}
+/* docinhos */
+.dcbox{margin:auto;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:center}
+.dcmeta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.dcmeta span{background:#fff;border-radius:14px;padding:4px 12px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.dcgrid{display:grid;grid-template-columns:repeat(var(--w),1fr);gap:4px;background:rgba(255,255,255,.6);padding:8px;border-radius:22px;width:min(92vw,62vh);aspect-ratio:1;touch-action:none}
+.dccel{background:rgba(255,255,255,.75);border-radius:12px;font-size:min(7vw,5.2vh);display:grid;place-items:center;padding:0;line-height:1}
+.dccel.sel{background:#FFE066;transform:scale(1.08)}.dccel.some span{animation:dcsome .25s ease-in forwards}@keyframes dcsome{to{transform:scale(1.6);opacity:0}}
+.dccel span.cai{animation:dccai .3s ease-out}@keyframes dccai{from{transform:translateY(calc(var(--cai,1) * -100%))}}
+.dccel span.esp{animation:dcesp 1s ease-in-out infinite}@keyframes dcesp{50%{transform:scale(1.2)}}
+/* encaixe */
+.ecbox{margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;height:100%;justify-content:center;touch-action:none}
+.ecgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;background:#2B3A67;padding:6px;border-radius:16px;width:min(88vw,56vh);aspect-ratio:1}
+.ecgrid i{background:rgba(255,255,255,.1);border-radius:5px}.ecgrid i.ch{box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.35)}
+.ecpecas{display:flex;gap:16px;justify-content:center;align-items:center;min-height:90px}
+.ecp{width:90px;height:90px;display:grid;place-items:center;cursor:grab}.ecp .ecpg{display:grid;gap:2px;width:calc(var(--w)*20px);height:calc(var(--h)*20px)}
+.ecpg i{border-radius:4px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.ecfan{position:fixed;z-index:95;pointer-events:none}.ecfan .ecpg{width:calc(var(--w)*var(--cel));height:calc(var(--h)*var(--cel))}
+/* potes */
+.ptbox{margin:auto;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.ptpotes{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.ptpote{width:62px;height:230px;border:5px solid #fff;border-top:none;border-radius:0 0 30px 30px;background:rgba(255,255,255,.35);display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:6px 5px;box-shadow:0 6px 0 rgba(0,0,0,.08);transition:transform .15s}
+.ptpote i{aspect-ratio:1;border-radius:50%;box-shadow:inset -4px -5px 0 rgba(0,0,0,.15),inset 4px 4px 0 rgba(255,255,255,.35)}
+.ptpote.sel{transform:translateY(-18px);border-color:#FFD60A}
+/* lanchonete */
+.lcbox{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+.lctopo{display:flex;gap:10px;justify-content:center}.lctopo span{background:#fff;border-radius:14px;padding:4px 12px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.lcfila{flex:1;display:flex;gap:10px;background:linear-gradient(#FFF3E0,#FFE0B2);border-radius:24px;padding:10px;min-height:0}
+.lcvaga{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer}
+.lcvaga img{height:58%;max-height:170px;object-fit:contain;animation:bcbob 2s ease-in-out infinite}
+.lcped{background:#fff;border-radius:18px;padding:6px 10px;font-size:30px;box-shadow:0 4px 0 rgba(0,0,0,.12);margin-bottom:6px;white-space:nowrap}
+.lcpac{width:70%;height:10px;background:#eee;border-radius:6px;overflow:hidden;margin-top:4px}.lcpac u{display:block;height:100%;width:100%}
+.lcbalcao{background:#C98B4E;border-radius:22px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.lcband{background:#fff;border-radius:14px;padding:4px 10px;display:flex;align-items:center;gap:8px;font-size:22px}.lcband button{margin-left:auto;font-size:20px;background:none}
+.lcmenu{display:flex;gap:8px;overflow-x:auto}.lcmenu button{flex:none;background:#FFF8EC;border-radius:16px;padding:4px 8px;min-width:76px;display:flex;flex-direction:column;align-items:center;font-size:12px;position:relative}
+.lcmenu span{font-size:34px}.lcmenu i{position:absolute;top:2px;right:4px;font-style:normal;font-size:16px}
+/* canos */
+.cnbox{margin:auto;display:flex;flex-direction:column;align-items:center}
+.cnwrap{position:relative;padding:0 46px}
+.cngrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(76vw,58vh);aspect-ratio:1;background:#8B5A2B;padding:5px;border-radius:14px}
+.cncel{background:#C8904E;border-radius:8px;padding:0}.cncel svg{width:100%;height:100%;transition:transform .15s;display:block}
+.cnf path{stroke:#2E2440;stroke-width:28;fill:none}.cna path{stroke:#B0B7C3;stroke-width:16;fill:none}.cncel.cheio .cna path{stroke:#3E9BE0}
+.cnfonte,.cnalvo{position:absolute;font-size:34px;top:calc(5px + (var(--y) + .5) * (100% - 10px) / var(--n));transform:translateY(-50%)}
+.cnfonte{left:0}.cnalvo{right:0}
+/* estilingue */
+.esbox{flex:1;display:grid;place-items:center;min-height:0}
+.esbox canvas{max-width:100%;max-height:100%;border-radius:24px;box-shadow:0 6px 0 rgba(0,0,0,.12);touch-action:none;aspect-ratio:1000/560}
+/* dentista */
+.dtbox{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0}
+.dtpac img{height:90px}
+.dtboca{width:min(92vw,520px);touch-action:none}.dtboca svg{width:100%;display:block}
+.dtfer{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dtfer button{background:#fff;border-radius:18px;padding:6px 12px;display:flex;flex-direction:column;align-items:center;font-size:13px;box-shadow:0 4px 0 rgba(0,0,0,.12);min-width:80px}.dtfer span{font-size:32px}
+.dtfer button.on{outline:4px solid #58CC02;animation:dcesp 1.2s infinite}.dtfer button.ok{opacity:.5}.dtfer button:disabled{filter:grayscale(.6)}
+.dtresto{cursor:pointer}

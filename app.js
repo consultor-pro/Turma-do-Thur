@@ -133,8 +133,8 @@ letras:'<text x="32" y="48" text-anchor="middle" font-size="42" font-weight="800
 palavras:'<rect x="4" y="20" width="17" height="24" rx="5" fill="#FFD60A"/><rect x="24" y="20" width="17" height="24" rx="5" fill="#fff"/><rect x="44" y="20" width="17" height="24" rx="5" fill="#8FE0A0"/><g font-family="Baloo 2,sans-serif" font-weight="800" font-size="16" text-anchor="middle" fill="#2E2440"><text x="12.5" y="38">S</text><text x="32.5" y="38">O</text><text x="52.5" y="38">L</text></g>'};
 /* tela inicial organizada em grupos, cada modo com um desenho que mostra o que ele faz */
 const GROUPS=[
-  ['Brincadeiras do Thur',[['doces','Cozinha','#FF9F1C'],['casinha','Casinha','#9B5DE5'],['magico','Mundos Mágicos','#7B61FF'],['corrida','Corrida','#21A35A']]],
-  ['Brincar',[['mundo','Mundinho','#FF9F1C'],['carros','Garagem','#E63946'],['historias','Histórias','#9B5DE5']]],
+  ['Brincadeiras do Thur',[['doces','Cozinha','#FF9F1C'],['casinha','Casinha','#9B5DE5'],['magico','Mundos Mágicos','#7B61FF'],['mundo','Mundinho','#FF9F1C'],['historias','Histórias','#9B5DE5']]],
+  ['Jogos',[['corrida','Corrida','#21A35A'],['blocos','Mundo de Blocos','#5DBB4C'],['bichinho','Meu Bichinho','#FF85C0'],['docinhos','Docinhos','#FF4FA3'],['encaixe','Encaixe','#4FB3F0'],['potes','Potes de Cores','#9B5DE5'],['lanchonete','Lanchonete','#FF9F1C'],['canos','Leve a Água','#2EC4B6'],['estilingue','Estilingue','#E8344E'],['dentista','Dentista','#58CC02'],['carros','Garagem','#E63946']]],
   ['Desenhar e colorir',[['balde','Colorir','#FF4D4D'],['giz','Rabiscar','#FF9F1C'],['numeros','Pintar por números','#9B5DE5'],['desenho','Desenhar','#3D5AFE'],['brilho','Caneta brilhante','#2E2440'],['espelho','Espelho','#B8860B'],['pixel','Pixel','#21A35A'],['revelar','Revelar','#F25CA2']]],
   ['Aprender',[['ler','Aprender a ler','#58CC02'],['mat','Matemática','#FF9600'],['letras','Letras','#4FB3F0'],['palavras','Palavras','#FF6F61']]]];
 const TILES=GROUPS.flatMap(g=>g[1]);
@@ -154,7 +154,7 @@ function tileArt(id){const pg=n=>PAGES.find(p=>p.n===n);
   case'historias':return'<div class="thist"><svg viewBox="0 0 100 100"><path d="M8 22c14-6 28-4 42 6 14-10 28-12 42-6v62c-14-6-28-4-42 6-14-10-28-12-42-6z" fill="#fff" stroke="#2E2440" stroke-width="4" stroke-linejoin="round"/><path d="M50 28v62" stroke="#2E2440" stroke-width="3"/><rect x="58" y="34" width="26" height="18" rx="9" fill="#FFD60A" stroke="#2E2440" stroke-width="2.5"/><path d="M62 50l-4 8 10-6" fill="#FFD60A" stroke="#2E2440" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 40h22M18 50h22M18 60h16" stroke="#9B5DE5" stroke-width="4" stroke-linecap="round"/></svg><img src="img/thur/acenando.webp" alt=""></div>';
   case'mat':return'<svg viewBox="0 0 100 100"><rect x="6" y="8" width="88" height="84" rx="14" fill="#fff"/><text x="28" y="46" font-size="34" font-weight="800" text-anchor="middle" fill="#58CC02">2</text><text x="50" y="46" font-size="34" font-weight="800" text-anchor="middle" fill="#FF9600">+</text><text x="72" y="46" font-size="34" font-weight="800" text-anchor="middle" fill="#1CB0F6">1</text><text x="50" y="82" font-size="30" font-weight="800" text-anchor="middle" fill="#CE82FF">= 3</text></svg>';
   case'ler':return'<svg viewBox="0 0 100 100"><path d="M50 92 C20 80 80 64 50 52 C20 40 80 28 50 14" fill="none" stroke="#E5E5E5" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 12"/>'+[[50,84,'#58CC02','✓'],[36,58,'#58CC02','✓'],[62,36,'#1CB0F6','B'],[44,14,'#AFAFAF','']].map(([x,y,c,t])=>`<circle cx="${x}" cy="${y+4}" r="13" fill="#0003"/><circle cx="${x}" cy="${y}" r="13" fill="${c}"/><text x="${x}" y="${y+6}" font-size="15" font-weight="800" text-anchor="middle" fill="#fff">${t}</text>`).join('')+'</svg>';
-  case'doces':case'casinha':case'magico':case'corrida':return(window.MODOS_ART&&window.MODOS_ART[id])?window.MODOS_ART[id]():'';
+  case'doces':case'casinha':case'magico':case'corrida':case'blocos':case'bichinho':case'docinhos':case'encaixe':case'potes':case'lanchonete':case'canos':case'estilingue':case'dentista':return(window.MODOS_ART&&window.MODOS_ART[id])?window.MODOS_ART[id]():'';
   case'mundo':return'<div class="tmundo"><img src="img/mundo/parque.jpg" alt=""><img src="img/thur.png" alt="" class="tt"><img src="img/pets/lelo.png" alt="" class="tp"></div>';
   case'carros':return(window.CARROS?window.CARROS.carSvg(window.CARROS.V.find(v=>v.id==='super')||window.CARROS.V[0]):'')}
   return''}
@@ -519,7 +519,7 @@ window.TH.meusAdesivos=()=>{const A=acts(),g=new Set(gotSet()),seen=new Set(),ou
 /* ---------- início ---------- */
 {const h=location.hash.slice(1);show(['galeria','adesivos','ler','mat','historias','letras','palavras','pixpick','revpick','garagem','loja'].includes(h)?h:'home',false)}
 try{speechSynthesis.getVoices()}catch(e){}
-const APP_VER='8.7';$('#appVer').textContent='Versão '+APP_VER;
+const APP_VER='8.8';$('#appVer').textContent='Versão '+APP_VER;
 /* backup e importação (Área dos Pais): tudo do app num arquivo só */
 (()=>{
   $('#bkExport').onclick=async()=>{try{const ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('thur-'))ls[k]=localStorage.getItem(k)}
@@ -578,7 +578,7 @@ $('#forceUpd').onclick=async()=>{toast('Atualizando o app…');try{if('serviceWo
     [/^bolelecos/i,'pet'],[/^bichos/i,'paw'],[/^ve[ií]culos/i,'car'],[/^natureza/i,'flower'],[/^coisas/i,'ball'],[/^letras/i,'letter'],[/^n[uú]meros/i,'number'],[/^palavras/i,'word'],
     [/^f[aá]cil/i,'star1'],[/^m[eé]dio/i,'star2'],[/^dif[ií]cil/i,'star3'],[/^fam[ií]lia/i,'family'],[/servir/i,'plate'],[/fogo/i,'fire'],[/^usando/i,'check'],[/^usar/i,'hand'],[/^\d×$/,'mirror']];
   const txt=el=>[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').replace(/[🔥🍽️]/gu,'').trim();
-  function deco(){document.querySelectorAll('button, .lbt').forEach(b=>{if(b.querySelector('.bi'))return;if(b.closest('#pais,#ler,#mat,#licao,#historias,#hler,#hedit,#doces,#casinha,#corrida'))return;const t=txt(b);if(!t)return;const r=R.find(([re])=>re.test(t));if(!r)return;
+  function deco(){document.querySelectorAll('button, .lbt').forEach(b=>{if(b.querySelector('.bi'))return;if(b.closest('#pais,#ler,#mat,#licao,#historias,#hler,#hedit,#doces,#casinha,#corrida,#blocos,.jogo'))return;const t=txt(b);if(!t)return;const r=R.find(([re])=>re.test(t));if(!r)return;
     b.insertAdjacentHTML('afterbegin',`<span class="bi" aria-hidden="true"><svg viewBox="0 0 32 32">${I[r[1]]}</svg></span>`);b.classList.add('hasbi')})}
   let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;deco()})}).observe(document.body,{childList:true,subtree:true});deco()})();
 
