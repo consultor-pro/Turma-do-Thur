@@ -70,7 +70,7 @@ $('#crPers').onclick=e=>{const b=e.target.closest('[data-quem]');if(!b)return;qu
 
 /* ---------- jogo ---------- */
 let G=null,raf=0,lastT=0;
-function resize(){const r=$('#crWrap').getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d|0;cv.height=r.height*d|0;cv.style.width=r.width+'px';cv.style.height=r.height+'px'}
+function resize(){const r=$('#crWrap').getBoundingClientRect();const d=Math.min(devicePixelRatio||1,1.5);cv.width=r.width*d|0;cv.height=r.height*d|0;cv.style.width=r.width+'px';cv.style.height=r.height+'px'}
 window.addEventListener('resize',()=>{if(sec.classList.contains('on')){resize();if(!G)draw0()}});
 function start(){resize();const p=PERS.find(x=>x[0]===quem);[p[2],p[3],p[4]].forEach(img);
   G={t:TEMAS[tema],p,lane:0,lx:0,y:0,vy:0,spd:9,dist:0,objs:[],side:[],next:6,sideNext:0,vidas:3,inv:0,arco:0,s:0,d:0,m:0,run:0,on:true,pausa:false,fim:false,shake:0,parts:[],trail:[],trailT:0,ima:0,meter:0,escudo:L.escudo?1:0,cont:0,salvo:{s:0,d:0,m:0}};
@@ -127,7 +127,7 @@ function proj(l,d,W,H){const por=H>W;const hy=H*(por?.4:.36),by=H*(por?.82:1.02)
 function draw0(){resize();const W=cv.width,H=cv.height;G0=G0||{t:TEMAS[tema],dist:0,objs:[],side:[],run:0,lx:0,y:0,parts:[],p:PERS.find(x=>x[0]===quem)};G0.t=TEMAS[tema];G0.p=PERS.find(x=>x[0]===quem);const k=G;G=G0;draw();G=k}
 let G0=null;
 function draw(){const g=G,W=cv.width,H=cv.height,t=g.t;ctx.save();if(g.shake>0)ctx.translate((Math.random()-.5)*14,(Math.random()-.5)*8);
-  const hy=H*(H>W?.4:.36);let gr=ctx.createLinearGradient(0,0,0,hy);gr.addColorStop(0,t.ceu[0]);gr.addColorStop(1,t.ceu[1]);ctx.fillStyle=gr;ctx.fillRect(-20,-20,W+40,hy+22);
+  const hy=H*(H>W?.4:.36);const gk=t.n+W+'x'+H;if(draw.gk!==gk){draw.gk=gk;draw.gr=ctx.createLinearGradient(0,0,0,hy);draw.gr.addColorStop(0,t.ceu[0]);draw.gr.addColorStop(1,t.ceu[1])}ctx.fillStyle=draw.gr;ctx.fillRect(-20,-20,W+40,hy+22);
   /* sol e nuvens */
   ctx.fillStyle='#FFE066';ctx.beginPath();ctx.arc(W*.85,H*.1,H*.06,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.9)';[[.18,.12,1],[.5,.07,.7],[.7,.18,.8]].forEach(([x,y,s])=>{const cx=((x*W-(g.dist*3)%W)+W)%W;ctx.beginPath();ctx.ellipse(cx,y*H,60*s*W/1000,22*s*W/1000,0,0,7);ctx.arc(cx-20*s*W/1000,y*H-10*s*W/1000,22*s*W/1000,0,7);ctx.arc(cx+18*s*W/1000,y*H-14*s*W/1000,26*s*W/1000,0,7);ctx.fill()});
   ctx.fillStyle=t.chao;ctx.fillRect(-20,hy,W+40,H-hy+20);

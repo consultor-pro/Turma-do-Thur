@@ -80,7 +80,7 @@ function novo(){const L=nivel(fase);G={L,b:[],jog:L.jog,feito:0,sel:null,ocup:fa
   A.innerHTML=`<div class="dcbox"><div class="dcmeta" id="dcMeta"></div><div class="dcgrid" id="dcGrid" style="--w:${W}"></div></div>`;desenha();info();
   $('#dcGrid').onpointerdown=pd;$('#dcGrid').onpointerup=pu}
 const emo=c=>c.esp==='raio'?'⚡':c.esp==='arco'?'🌈':DOCES[c.d];
-function desenha(sumir=new Set(),cair=new Map()){$('#dcGrid').innerHTML=G.b.map((r,y)=>r.map((c,x)=>`<button class="dccel${G.sel&&G.sel[0]===x&&G.sel[1]===y?' sel':''}${sumir.has(x+','+y)?' some':''}" data-x="${x}" data-y="${y}" style="${cair.get(x+','+y)?`--cai:${cair.get(x+','+y)}`:''}">${c?`<span class="${c.esp?'esp':''}${cair.get(x+','+y)?' cai':''}">${emo(c)}</span>`:''}</button>`).join('')).join('')}
+function desenha(sumir=new Set(),cair=new Map()){$('#dcGrid').innerHTML=G.b.map((r,y)=>r.map((c,x)=>`<button class="dccel${c?' k'+(c.esp?'e':c.d):''}${G.sel&&G.sel[0]===x&&G.sel[1]===y?' sel':''}${sumir.has(x+','+y)?' some':''}" data-x="${x}" data-y="${y}" style="${cair.get(x+','+y)?`--cai:${cair.get(x+','+y)}`:''}">${c?`<span class="${c.esp?'esp':''}${cair.get(x+','+y)?' cai':''}">${emo(c)}</span>`:''}</button>`).join('')).join('')}
 function info(){$('#dcMeta').innerHTML=`<span>Fase <b>${fase}</b></span><span>Pegue <b>${Math.max(0,G.L.qtd-G.feito)}</b> ${G.L.alvo}</span><span>Jogadas <b>${G.jog}</b></span>`;$('#dcInfo').textContent='⭐ '+bolso('estrelas')}
 let ini=null;function pd(e){const b=e.target.closest('.dccel');if(!b||G.ocup)return;ini=[+b.dataset.x,+b.dataset.y,e.clientX,e.clientY]}
 function pu(e){if(!ini||G.ocup)return;const [x,y,cx,cy]=ini;ini=null;const dx=e.clientX-cx,dy=e.clientY-cy;
@@ -123,22 +123,29 @@ const PECAS=[[[0,0]],[[0,0],[1,0]],[[0,0],[0,1]],[[0,0],[1,0],[2,0]],[[0,0],[0,1
   [[0,0],[0,1],[1,1]],[[1,0],[0,1],[1,1]],[[0,0],[1,0],[1,1]],[[0,0],[1,0],[0,1]],[[0,0],[1,0],[2,0],[1,1]],[[0,0],[0,1],[0,2],[1,2]],[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]]];
 const sec=tela('encaixe','Encaixe','<span class="jgnv" id="ecPts"></span>');const A=$('#encaixeA');
 let G=null;
-function novo(){G={g:Array.from({length:N},()=>Array(N).fill(null)),p:[],pts:0,rec:LS.get(PFX+'-encaixe-rec',0)};A.innerHTML=`<div class="ecbox"><div class="ecgrid" id="ecGrid"></div><div class="ecpecas" id="ecPecas"></div></div>`;novasPecas();desenha()}
+function novo(){G={g:Array.from({length:N},()=>Array(N).fill(null)),p:[],pts:0,rec:LS.get(PFX+'-encaixe-rec',0)};A.innerHTML=`<div class="ecbox"><div class="ecgrid" id="ecGrid"></div><div class="ecpecas" id="ecPecas"></div></div>`;celulas=[];novasPecas();desenha()}
 function novasPecas(){G.p=[0,1,2].map(()=>({f:PECAS[rnd(PECAS.length)],c:CORES[rnd(CORES.length)]}))}
-function desenha(prev=null,ok=true){$('#ecGrid').innerHTML=G.g.map((r,y)=>r.map((c,x)=>{const pv=prev&&prev.has(x+','+y);return`<i style="${c?`background:${c}`:pv?`background:${ok?prev.c+'99':'#ff4d4d55'}`:''}" class="${c?'ch':''}"></i>`}).join('')).join('');
+let celulas=[],antes=new Map();
+function montaGrade(){const gr=$('#ecGrid');gr.innerHTML='';celulas=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const c=document.createElement('i');gr.appendChild(c);celulas.push(c)}antes=new Map()}
+/* pinta só as casinhas cujo visual mudou (bem mais leve no celular) */
+function grade(prev=null,ok=true){for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=y*N+x,c=G.g[y][x],pv=prev&&prev.has(x+','+y);const v=c?'c'+c:pv?(ok?'p'+prev.c:'x'):'';
+    if(antes.get(k)===v)continue;antes.set(k,v);const el=celulas[k];el.className=c?'ch':pv?(ok?'pv':'pvx'):'';el.style.background=c?c:pv&&ok?prev.c:'';}}
+function desenha(prev=null,ok=true){if(!celulas.length||!$('#ecGrid').firstChild)montaGrade();grade(prev,ok);
   $('#ecPecas').innerHTML=G.p.map((p,i)=>p?`<div class="ecp" data-i="${i}">${pecaHtml(p)}</div>`:'<div class="ecp vazio"></div>').join('');$('#ecPts').textContent=`${G.pts} pontos · recorde ${Math.max(G.rec,G.pts)}`}
 function pecaHtml(p){const w=Math.max(...p.f.map(a=>a[0]))+1,h=Math.max(...p.f.map(a=>a[1]))+1;return`<div class="ecpg" style="grid-template-columns:repeat(${w},1fr);grid-template-rows:repeat(${h},1fr);--w:${w};--h:${h}">${p.f.map(([x,y])=>`<i style="grid-column:${x+1};grid-row:${y+1};background:${p.c}"></i>`).join('')}</div>`}
 const cabe=(f,ox,oy)=>f.every(([x,y])=>{const a=ox+x,b=oy+y;return a>=0&&b>=0&&a<N&&b<N&&!G.g[b][a]});
 let drag=null;
 A.addEventListener('pointerdown',e=>{const el=e.target.closest('.ecp[data-i]');if(!el)return;const i=+el.dataset.i;const p=G.p[i];if(!p)return;
   const fan=document.createElement('div');fan.className='ecfan';fan.innerHTML=pecaHtml(p);document.body.appendChild(fan);const cell=$('#ecGrid').getBoundingClientRect().width/N;fan.style.setProperty('--cel',cell+'px');
-  drag={i,p,fan,cell};el.style.opacity=.25;mover(e);try{A.setPointerCapture(e.pointerId)}catch(x){}});
+  drag={i,p,fan,cell,ox:null,oy:null};el.style.opacity=.25;mover(e);try{A.setPointerCapture(e.pointerId)}catch(x){}});
 A.addEventListener('pointermove',e=>{if(drag)mover(e)});
-function mover(e){const d=drag;const w=(Math.max(...d.p.f.map(a=>a[0]))+1)*d.cell,h=(Math.max(...d.p.f.map(a=>a[1]))+1)*d.cell;const x=e.clientX-w/2,y=e.clientY-h-50;d.fan.style.left=x+'px';d.fan.style.top=y+'px';
-  const r=$('#ecGrid').getBoundingClientRect();const ox=Math.round((x-r.left)/d.cell),oy=Math.round((y-r.top)/d.cell);d.ox=ox;d.oy=oy;const s=new Set(d.p.f.map(([a,b])=>(ox+a)+','+(oy+b)));s.c=d.p.c;desenha(s,cabe(d.p.f,ox,oy));const el=A.querySelector(`.ecp[data-i="${d.i}"]`);if(el)el.style.opacity=.25}
+function mover(e){const d=drag;const w=(Math.max(...d.p.f.map(a=>a[0]))+1)*d.cell,h=(Math.max(...d.p.f.map(a=>a[1]))+1)*d.cell;const x=e.clientX-w/2,y=e.clientY-h-50;d.fan.style.transform=`translate(${x}px,${y}px)`;
+  d.r=d.r||$('#ecGrid').getBoundingClientRect();const r=d.r;const ox=Math.round((x-r.left)/d.cell),oy=Math.round((y-r.top)/d.cell);if(ox===d.ox&&oy===d.oy)return;d.ox=ox;d.oy=oy;const s=new Set(d.p.f.map(([a,b])=>(ox+a)+','+(oy+b)));s.c=d.p.c;grade(s,cabe(d.p.f,ox,oy))}
 A.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;d.fan.remove();if(cabe(d.p.f,d.ox,d.oy)){d.p.f.forEach(([a,b])=>G.g[d.oy+b][d.ox+a]=d.p.c);G.pts+=d.p.f.length;G.p[d.i]=null;som.plop();limpar();if(G.p.every(x=>!x))novasPecas();desenha();if(!podeJogar())acabou()}else desenha()});
 function limpar(){const L=[],C=[];for(let y=0;y<N;y++)if(G.g[y].every(Boolean))L.push(y);for(let x=0;x<N;x++)if(G.g.every(r=>r[x]))C.push(x);const n=L.length+C.length;if(!n)return;
+  L.forEach(y=>{for(let x=0;x<N;x++)brilha(x,y)});C.forEach(x=>{for(let y=0;y<N;y++)brilha(x,y)});
   L.forEach(y=>G.g[y].fill(null));C.forEach(x=>G.g.forEach(r=>r[x]=null));G.pts+=n*10*n;som.ok();if(n>=2){party();speak(['Combo!','Uau, que jogada!','Demais!'][rnd(3)],HEROI,true)}}
+function brilha(x,y){const el=celulas[y*N+x];if(!el)return;const f=document.createElement('b');f.className='ecbrilho';el.appendChild(f);setTimeout(()=>f.remove(),450)}
 function podeJogar(){return G.p.some(p=>p&&G.g.some((r,y)=>r.some((c,x)=>cabe(p.f,x,y))))}
 function acabou(){const novoRec=G.pts>G.rec;if(novoRec)LS.set(PFX+'-encaixe-rec',G.pts);som.erro();const est=Math.min(5,Math.floor(G.pts/100));if(est)ganha(est,'no Encaixe');if(G.pts>=300)TH.complete(null,null,'jogo:encaixe');
   setTimeout(()=>aviso(A,novoRec?'Novo recorde! 🏆':'Fim de jogo',`Não cabe mais nenhuma peça. Você fez ${G.pts} pontos!`,[['🔁 Jogar de novo',novo]]),500)}
