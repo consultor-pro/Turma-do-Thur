@@ -105,13 +105,16 @@ let K=1,FUNDO=null;
 function ajusta(){const cv=$('#esCv');if(!cv)return;const w=cv.getBoundingClientRect().width||W;K=Math.max(.6,Math.min(2,w*Math.min(devicePixelRatio||1,1.75)/W));cv.width=W*K|0;cv.height=H*K|0;FUNDO=null}
 window.addEventListener('resize',()=>{if(sec.classList.contains('on')&&G){ajusta();G.sujo=true}});
 /* o céu, as nuvens, os morros e o chão são desenhados uma vez só */
+const CAMPO=new Image();CAMPO.onload=()=>{FUNDO=null;if(G)G.sujo=true};CAMPO.src='img/cen/campo.webp';
 function fundo(){if(FUNDO)return FUNDO;const c=document.createElement('canvas');c.width=W*K|0;c.height=H*K|0;const x=c.getContext('2d');x.scale(K,K);
+  if(CAMPO.complete&&CAMPO.naturalWidth){x.drawImage(CAMPO,0,-2,W,W*CAMPO.naturalHeight/CAMPO.naturalWidth);const s=x.createLinearGradient(0,CHAO-60,0,H);s.addColorStop(0,'rgba(20,60,10,0)');s.addColorStop(1,'rgba(20,50,10,.32)');x.fillStyle=s;x.fillRect(0,CHAO-60,W,H-CHAO+60)}else{
   const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#6EC6F5');gr.addColorStop(.7,'#CDEFFF');x.fillStyle=gr;x.fillRect(0,0,W,H);
   x.fillStyle='#FFE066';x.beginPath();x.arc(880,80,44,0,7);x.fill();x.fillStyle='rgba(255,224,102,.25)';x.beginPath();x.arc(880,80,70,0,7);x.fill();
   x.fillStyle='rgba(255,255,255,.95)';[[150,90,1],[480,60,.8],[760,140,.9]].forEach(([a,b,k])=>{x.beginPath();x.ellipse(a,b,70*k,24*k,0,0,7);x.arc(a-25*k,b-12*k,26*k,0,7);x.arc(a+22*k,b-16*k,30*k,0,7);x.fill()});
   x.fillStyle='#A8E6A0';x.beginPath();x.moveTo(0,CHAO);x.quadraticCurveTo(220,CHAO-170,460,CHAO);x.quadraticCurveTo(700,CHAO-130,1000,CHAO-40);x.lineTo(1000,CHAO);x.fill();
   x.fillStyle='#7BD66B';x.fillRect(0,CHAO,W,H-CHAO);x.fillStyle='#5DBB4C';x.fillRect(0,CHAO,W,10);x.fillStyle='#6CC75C';for(let i=0;i<W;i+=26){x.beginPath();x.moveTo(i,CHAO+10);x.lineTo(i+6,CHAO-4);x.lineTo(i+12,CHAO+10);x.fill()}
   [[60,'🌷'],[330,'🌼'],[470,'🌷'],[950,'🌻']].forEach(([a,e])=>{x.font='30px sans-serif';x.fillText(e,a,CHAO+40)});
+  }
   /* estilingue */
   x.strokeStyle='#6E4B2A';x.lineWidth=18;x.lineCap='round';x.beginPath();x.moveTo(BASE.x,CHAO);x.lineTo(BASE.x,BASE.y+40);x.lineTo(BASE.x-26,BASE.y-10);x.moveTo(BASE.x,BASE.y+40);x.lineTo(BASE.x+26,BASE.y-10);x.stroke();
   x.strokeStyle='#A0703F';x.lineWidth=8;x.stroke();return FUNDO=c}
@@ -150,7 +153,7 @@ function draw(){const cv=$('#esCv');if(!cv)return;const x=cv.getContext('2d');x.
     x.fillStyle=cor;x.beginPath();x.moveTo(l.x-5,l.y+l.r+4);x.lineTo(l.x+5,l.y+l.r+4);x.lineTo(l.x,l.y+l.r-2);x.fill()});
   G.parts.forEach(p=>{x.globalAlpha=Math.max(0,p.t/.8);x.fillStyle=p.c;x.fillRect(p.x-4,p.y-4,8,8)});x.globalAlpha=1;
   if(G.bola)pet(G.bola.quem,G.bola.x,G.bola.y,G.bola.r,G.bola.t*8);
-  if(!G.bola&&!G.arr&&G.tiros>0&&!G.fim){x.fillStyle='rgba(46,36,64,.55)';x.font='800 26px "Baloo 2",sans-serif';x.textAlign='center';x.fillText('Puxe para trás e solte!',BASE.x+40,BASE.y-78)}}
+  if(!G.bola&&!G.arr&&G.tiros>0&&!G.fim){x.fillStyle='#2E2440';x.font='800 26px "Baloo 2",sans-serif';x.textAlign='center';x.lineWidth=7;x.lineJoin='round';x.strokeStyle='rgba(255,255,255,.92)';x.strokeText('Puxe para trás e solte!',BASE.x+40,BASE.y-78);x.fillText('Puxe para trás e solte!',BASE.x+40,BASE.y-78)}}
 TH.onShow.estilingue=()=>{novo();setTimeout(()=>speak('Puxe o Boleleco para trás e solte para estourar os balões!',HEROI),400)};
 }
 
